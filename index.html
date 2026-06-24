@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Clarify.IO - Interactive data cleaning, quality score assessment, and automated reporting dashboard. Standardize casing, remove duplicates, impute missing values, and export files.">
+  <title>Clarify.IO - Data Cleaning & Reporting Automation</title>
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="styles.css">
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="logo" id="header-logo">
+      <i class="fa-solid fa-wand-magic-sparkles"></i>
+      <div class="logo-text">Clarify<span>.IO</span></div>
+    </div>
+    <nav class="nav-links">
+      <a href="#" class="nav-link active">Dashboard</a>
+      <a href="https://github.com" target="_blank" class="nav-link">Docs</a>
+    </nav>
+  </header>
+
+  <!-- Main Content Container -->
+  <main>
+    
+    <!-- Step 1: Upload View -->
+    <section id="upload-view" class="glass-card">
+      <div class="upload-container" id="upload-zone">
+        <div class="upload-icon">
+          <i class="fa-solid fa-cloud-arrow-up"></i>
+        </div>
+        <h1 class="upload-title">Automate Your Data Cleaning</h1>
+        <p class="upload-subtitle">Drag and drop your messy CSV or Excel file here, or click to browse files from your computer</p>
+        <button class="btn-upload" id="btn-browse-files">
+          <i class="fa-solid fa-file-csv"></i> Browse Spreadsheet
+        </button>
+        <input type="file" id="file-input" accept=".csv, .xlsx, .xls" class="hidden">
+      </div>
+      <div style="text-align: center;">
+        <button class="sample-data-trigger" id="sample-btn">
+          ✨ Or, load our messy sample sales dataset to test immediately
+        </button>
+      </div>
+    </section>
+
+    <!-- Step 2: Dashboard View -->
+    <section id="dashboard-view" class="hidden" style="display: flex; flex-direction: column; gap: 2rem;">
+      
+      <!-- Dataset Header Info -->
+      <div class="glass-card" style="padding: 1.25rem 2rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+        <div style="display: flex; align-items: center; gap: 1rem;">
+          <div style="background: rgba(139, 92, 246, 0.1); padding: 0.75rem; border-radius: 12px; color: var(--primary-light); font-size: 1.5rem;">
+            <i class="fa-solid fa-file-waveform"></i>
+          </div>
+          <div>
+            <h2 id="file-name" style="font-size: 1.2rem; font-weight: 700; color: var(--white);">dataset.csv</h2>
+            <p id="file-size" style="font-size: 0.85rem; color: var(--text-secondary);">14.5 KB</p>
+          </div>
+        </div>
+        <button class="btn-secondary" id="btn-reset" style="width: auto; padding: 0.5rem 1.25rem; font-size: 0.9rem;">
+          <i class="fa-solid fa-rotate-left"></i> Load New File
+        </button>
+      </div>
+
+      <!-- Top Metrics Row -->
+      <div class="metrics-grid">
+        <!-- Row 1: Total Rows -->
+        <div class="glass-card metric-card">
+          <div class="metric-icon bg-purple">
+            <i class="fa-solid fa-list-ol"></i>
+          </div>
+          <div class="metric-details">
+            <span class="metric-value" id="metric-total-rows">0</span>
+            <span class="metric-label">Total Rows</span>
+          </div>
+        </div>
+
+        <!-- Row 2: Total Columns -->
+        <div class="glass-card metric-card">
+          <div class="metric-icon bg-blue">
+            <i class="fa-solid fa-table-columns"></i>
+          </div>
+          <div class="metric-details">
+            <span class="metric-value" id="metric-total-cols">0</span>
+            <span class="metric-label">Total Columns</span>
+          </div>
+        </div>
+
+        <!-- Row 3: Duplicates -->
+        <div class="glass-card metric-card">
+          <div class="metric-icon bg-danger">
+            <i class="fa-solid fa-clone"></i>
+          </div>
+          <div class="metric-details">
+            <span class="metric-value" id="metric-total-dups">0</span>
+            <span class="metric-label">Duplicate Rows</span>
+          </div>
+        </div>
+
+        <!-- Row 4: Missing Fields -->
+        <div class="glass-card metric-card">
+          <div class="metric-icon bg-warning">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+          </div>
+          <div class="metric-details">
+            <span class="metric-value" id="metric-total-missing">0</span>
+            <span class="metric-label">Missing Values</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Layout Columns -->
+      <div class="dashboard-grid">
+        
+        <!-- Left Column: Visual Analytics and Data Tables -->
+        <div style="display: flex; flex-direction: column; gap: 2rem;">
+          
+          <!-- Quality Score Card & Charts -->
+          <div style="display: grid; grid-template-columns: 240px 1fr; gap: 1.5rem; flex-wrap: wrap;">
+            
+            <!-- Quality Gauge Card -->
+            <div class="glass-card gauge-container" style="padding: 1.5rem 1rem;">
+              <h3 style="font-size: 0.95rem; font-weight: 700; margin-bottom: 1rem; text-align: center; color: var(--white);">Data Quality Score</h3>
+              <svg width="150" height="150" class="progress-ring">
+                <circle class="progress-ring__circle-bg" stroke="rgba(255,255,255,0.03)" stroke-width="8" fill="transparent" r="52" cx="75" cy="75"/>
+                <circle id="quality-gauge-circle" class="progress-ring__circle" stroke="var(--primary)" stroke-width="8" stroke-linecap="round" fill="transparent" r="52" cx="75" cy="75" stroke-dasharray="326.7" stroke-dashoffset="326.7"/>
+              </svg>
+              <div class="gauge-percentage" id="quality-gauge-text">
+                0%
+                <span>Health</span>
+              </div>
+            </div>
+
+            <!-- Health Bar Chart -->
+            <div class="glass-card" style="padding: 1.5rem;">
+              <h3 style="font-size: 0.95rem; font-weight: 700; margin-bottom: 1rem; color: var(--white);"><i class="fa-solid fa-chart-simple" style="color: var(--primary-light);"></i> Data Completeness by Column</h3>
+              <div style="position: relative; height: 140px; width: 100%;">
+                <canvas id="column-health-chart"></canvas>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Data Preview Table Box -->
+          <div class="glass-card">
+            <div class="tabs-container">
+              <button class="tab-btn active" id="tab-raw-btn"><i class="fa-solid fa-circle-dot"></i> Messy Data Preview</button>
+              <button class="tab-btn" id="tab-clean-btn"><i class="fa-solid fa-sparkles"></i> Cleaned Data Preview</button>
+            </div>
+            <h3 class="section-title" id="table-view-title">Messy Input Data Preview</h3>
+            <div class="table-wrapper">
+              <table>
+                <thead>
+                  <tr id="table-header">
+                    <!-- Dynamic Headers -->
+                  </tr>
+                </thead>
+                <tbody id="table-body">
+                  <!-- Dynamic Rows -->
+                </tbody>
+              </table>
+            </div>
+            <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 1rem;"><i class="fa-solid fa-info-circle"></i> Showing first 50 rows. Cells highlighted in pink indicate missing values, and rows in pink are duplicated. Cleaned table highlights edits in purple and spelling corrections in blue.</p>
+          </div>
+
+          <!-- Processing Execution Logs Console -->
+          <div class="glass-card" style="padding: 1.5rem;">
+            <h3 class="section-title"><i class="fa-solid fa-terminal" style="color: #34d399;"></i> Processing Pipelines Terminal Logs</h3>
+            <div class="logs-box" id="logs-box">
+              <!-- Logs populated dynamically -->
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Right Column: Sidebar Pipeline Actions -->
+        <aside style="display: flex; flex-direction: column; gap: 2rem;">
+          
+          <!-- Cleaning Rules Panel -->
+          <div class="glass-card">
+            <h3 class="section-title" style="margin-bottom: 1.5rem;"><i class="fa-solid fa-sliders" style="color: var(--primary-light);"></i> Cleaning Pipelines</h3>
+            
+            <div class="rules-container">
+              
+              <!-- Rule 1: Deduplication -->
+              <div class="rule-item">
+                <div class="rule-control">
+                  <label class="switch">
+                    <input type="checkbox" id="rule-dedup" checked>
+                    <span class="slider"></span>
+                  </label>
+                </div>
+                <div class="rule-details">
+                  <span class="rule-name">Remove Duplicates</span>
+                  <span class="rule-desc">Purge exact matching rows from the dataset.</span>
+                </div>
+              </div>
+
+              <!-- Rule 2: Missing Values Imputation -->
+              <div class="rule-item">
+                <div class="rule-details">
+                  <span class="rule-name">Impute Missing Values</span>
+                  <span class="rule-desc">Define policy for filling empty cells:</span>
+                  <select class="rule-select" id="rule-missing-strategy">
+                    <option value="median">Numeric: Median | Categorical: Mode</option>
+                    <option value="mean">Numeric: Mean | Categorical: Mode</option>
+                    <option value="zero">Numeric: Zero | Categorical: Mode</option>
+                    <option value="drop">Drop Rows with Empty Cells</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Rule 3: Case Normalizer -->
+              <div class="rule-item">
+                <div class="rule-details">
+                  <span class="rule-name">Standardize Casing</span>
+                  <span class="rule-desc">Normalize string text styles:</span>
+                  <select class="rule-select" id="rule-casing">
+                    <option value="title">Title Case</option>
+                    <option value="upper">UPPERCASE</option>
+                    <option value="lower">lowercase</option>
+                    <option value="none">Keep original</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Rule 4: Dates Normalizer -->
+              <div class="rule-item">
+                <div class="rule-control">
+                  <label class="switch">
+                    <input type="checkbox" id="rule-date-norm" checked>
+                    <span class="slider"></span>
+                  </label>
+                </div>
+                <div class="rule-details">
+                  <span class="rule-name">Normalize Dates</span>
+                  <span class="rule-desc">Format date values to YYYY-MM-DD.</span>
+                </div>
+              </div>
+
+              <!-- Rule 5: Spelling & Synonyms Autocorrect -->
+              <div class="rule-item">
+                <div class="rule-control">
+                  <label class="switch">
+                    <input type="checkbox" id="rule-spelling" checked>
+                    <span class="slider"></span>
+                  </label>
+                </div>
+                <div class="rule-details">
+                  <span class="rule-name">Fix Inconsistencies</span>
+                  <span class="rule-desc">Resolve spelling typos (e.g. Electonics, U.S.A.).</span>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Pipeline Action Button -->
+            <div class="btn-action-container">
+              <button class="btn-primary" id="btn-clean">
+                <i class="fa-solid fa-play"></i> Run Cleaning Pipeline
+              </button>
+            </div>
+
+          </div>
+
+          <!-- Export Outputs Card -->
+          <div class="glass-card">
+            <h3 class="section-title"><i class="fa-solid fa-file-export" style="color: var(--primary-light);"></i> Export Cleansed Reports</h3>
+            <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 1.5rem;">Export your clean tables or compile visual data quality reports.</p>
+            <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+              <button class="btn-secondary" id="btn-download-csv">
+                <i class="fa-solid fa-file-csv" style="color: #3b82f6;"></i> Download Cleaned CSV
+              </button>
+              <button class="btn-secondary" id="btn-download-excel">
+                <i class="fa-solid fa-file-excel" style="color: #10b981;"></i> Download Cleaned Excel
+              </button>
+              <button class="btn-primary" id="btn-download-pdf">
+                <i class="fa-solid fa-file-pdf"></i> Generate Executive PDF
+              </button>
+            </div>
+          </div>
+
+        </aside>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2026 Clarify.IO. Powered by PapaParse, SheetJS, Chart.js, html2pdf & CSS Glassmorphism.</p>
+  </footer>
+
+  <!-- CDN scripts -->
+  <!-- PapaParse for CSV parsing -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+  <!-- SheetJS for Excel files parsing and download -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <!-- Chart.js for visualization -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- html2pdf for report generation -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  
+  <!-- Main JS file -->
+  <script src="app.js"></script>
+</body>
+</html>
